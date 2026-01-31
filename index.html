@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot Soup & Momos</title>
+    <!-- EmailJS Library for sending emails -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #ff6b35, #f4f4f4);
+            color: #333;
+        }
+        header {
+            background-color: #ff6b35;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.2em;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .section {
+            background-color: white;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            color: #ff6b35;
+            border-bottom: 2px solid #ff6b35;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .item:last-child {
+            border-bottom: none;
+        }
+        .item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+        .item-details {
+            flex-grow: 1;
+        }
+        .price {
+            font-weight: bold;
+            color: #ff6b35;
+            font-size: 1.2em;
+        }
+        .add-to-cart {
+            background-color: #ff6b35;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .add-to-cart:hover {
+            background-color: #e55a2b;
+        }
+        .cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .cart h3 {
+            margin-top: 0;
+            color: #ff6b35;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .cart-total {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .checkout-btn {
+            background-color: #ff6b35;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .checkout-btn:hover {
+            background-color: #e55a2b;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 8px;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .delivery {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Hot Soup & Momos</h1>
+        <p>Your favorite spot for delicious soups and momos! Order now for door-to-door delivery.</p>
+    </header>
+
+    <div class="container">
+        <section class="section">
+            <h2>Non-Veg Soups</h2>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Mutton+Soup" alt="Mutton Soup">
+                <div class="item-details">
+                    <strong>Mutton Soup - Normal</strong><br>
+                    A hearty, flavorful soup made with tender mutton.
+                </div>
+                <span class="price">₹40</span>
+                <button class="add-to-cart" data-item="Mutton Soup - Normal" data-price="40">Add to Cart</button>
+            </div>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Mutton+Soup" alt="Mutton Soup Special">
+                <div class="item-details">
+                    <strong>Mutton Soup - Special One</strong><br>
+                    Premium mutton soup with extra spices and ingredients.
+                </div>
+                <span class="price">₹60</span>
+                <button class="add-to-cart" data-item="Mutton Soup - Special One" data-price="60">Add to Cart</button>
+            </div>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Chicken+Soup" alt="Chicken Hot and Sour">
+                <div class="item-details">
+                    <strong>Chicken Soup - Hot and Sour</strong><br>
+                    Tangy and spicy chicken soup.
+                </div>
+                <span class="price">₹30</span>
+                <button class="add-to-cart" data-item="Chicken Soup - Hot and Sour" data-price="30">Add to Cart</button>
+            </div>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Chicken+Soup" alt="Chicken Clear">
+                <div class="item-details">
+                    <strong>Chicken Soup - Clear</strong><br>
+                    Light and clear chicken broth.
+                </div>
+                <span class="price">₹30</span>
+                <button class="add-to-cart" data-item="Chicken Soup - Clear" data-price="30">Add to Cart</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Veg Soups</h2>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Mix+Veg+Soup" alt="Mix Veg Soup">
+                <div class="item-details">
+                    <strong>Mix Veg Soup</strong><br>
+                    A mix of fresh vegetables in a delicious broth.
+                </div>
+                <span class="price">₹30</span>
+                <button class="add-to-cart" data-item="Mix Veg Soup" data-price="30">Add to Cart</button>
+            </div>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Mushroom+Soup" alt="Mushroom Soup">
+                <div class="item-details">
+                    <strong>Mushroom Soup</strong><br>
+                    Creamy mushroom soup with rich flavors.
+                </div>
+                <span class="price">₹30</span>
+                <button class="add-to-cart" data-item="Mushroom Soup" data-price="30">Add to Cart</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Non-Veg Momos</h2>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Chicken+Momos" alt="Chicken Steam Momos">
+                <div class="item-details">
+                    <strong>Chicken Steam Momos</strong><br>
+                    Steamed dumplings filled with juicy chicken.
+                </div>
+                <span class="price">₹40</span>
+                <button class="add-to-cart" data-item="Chicken Steam Momos" data-price="40">Add to Cart</button>
+            </div>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Fried+Chicken+Momos" alt="Fried Chicken Momos">
+                <div class="item-details">
+                    <strong>Fried Chicken Momos</strong><br>
+                    Crispy fried momos with chicken filling.
+                </div>
+                <span class="price">₹60</span>
+                <button class="add-to-cart" data-item="Fried Chicken Momos" data-price="60">Add to Cart</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Veg Momos</h2>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Paneer+Momos" alt="Paneer Steam Momos">
+                <div class="item-details">
+                    <strong>Paneer Steam Momos</strong><br>
+                    Steamed momos stuffed with paneer.
+                </div>
+                <span class="price">₹40</span>
+                <button class="add-to-cart" data-item="Paneer Steam Momos" data-price="40">Add to Cart</button>
+            </div>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Fried+Paneer+Momos" alt="Fried Paneer Momos">
+                <div class="item-details">
+                    <strong>Fried Paneer Momos</strong><br>
+                    Fried momos with paneer filling.
+                </div>
+                <span class="price">₹50</span>
+                <button class="add-to-cart" data-item="Fried Paneer Momos" data-price="50">Add to Cart</button>
+            </div>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Mix+Veg+Momos" alt="Mix Veg Steam Momos">
+                <div class="item-details">
+                    <strong>Mix Veg Steam Momos</strong><br>
+                    Steamed momos with mixed vegetables.
+                </div>
+                <span class="price">₹30</span>
+                <button class="add-to-cart" data-item="Mix Veg Steam Momos" data-price="30">Add to Cart</button>
+            </div>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Fried+Mix+Veg+Momos" alt="Fried Mix Veg Momos">
+                <div class="item-details">
+                    <strong>Fried Mix Veg Momos</strong><br>
+                    Fried momos with mixed veg filling.
+                </div>
+                <span class="price">₹50</span>
+                <button class="add-to-cart" data-item="Fried Mix Veg Momos" data-price="50">Add to Cart</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Combos</h2>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Combo" alt="Combo 1">
+                <div class="item-details">
+                    <strong>Chicken Soup (Hot and Sour/Clear) or Mutton Soup & Steam Chicken Momos</strong><br>
+                    Perfect combo for a satisfying meal.
+                </div>
+                <span class="price">₹69</span>
+                <button class="add-to-cart" data-item="Combo: Chicken/Mutton Soup & Steam Chicken Momos" data-price="69">Add to Cart</button>
+            </div>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Combo" alt="Combo 2">
+                <div class="item-details">
+                    <strong>Chicken Soup (Hot and Sour/Clear) or Mutton Soup & Fried Chicken Momos</strong><br>
+                    Crispy and flavorful combo.
+                </div>
+                <span class="price">₹79</span>
+                <button class="add-to-cart" data-item="Combo: Chicken/Mutton Soup & Fried Chicken Momos" data-price="79">Add to Cart</button>
+            </div>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Veg+Combo" alt="Veg Combo 1">
+                <div class="item-details">
+                    <strong>Mix Veg Soup or Mushroom Soup & Paneer Steam Momos or Mix Veg Steam Momos</strong><br>
+                    Veg delight combo.
+                </div>
+                <span class="price">₹59</span>
+                <button class="add-to-cart" data-item="Combo: Veg Soup & Steam Veg Momos" data-price="59">Add to Cart</button>
+            </div>
+            <div class="item">
+                <img src="https://via.placeholder.com/80x80?text=Veg+Combo" alt="Veg Combo 2">
+                <div class="item-details">
+                    <strong>Mix Veg Soup or Mushroom Soup & Fried Paneer Momos or Fried Mix Veg Momos</strong><br>
+                    Fried veg combo.
+                </div>
+                <span class="price">₹69</span>
+                <button class="add-to-cart" data-item="Combo: Veg Soup & Fried Veg Momos" data-price="69">Add to Cart</button>
+            </div>
+        </section>
+
+        <section class="section delivery">
+            <h2>Delivery Service</h2>
+            <p>We offer door-to-door delivery! Pricing is ₹10 for each 2 km up to the maximum delivery distance (please contact us for details on coverage area).</p>
+            <p>Contact us: Phone: 9337286610 / 6370193129 | Email: prakashnath9470@gmail.com</p>
+        </section>
+    </div>
+
+    <div class
